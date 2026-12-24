@@ -8,6 +8,11 @@ const app = {
     const copyQuote = document.getElementById("copyQuote");
     if (copyQuote) copyQuote.addEventListener("click", app.copyQuote);
 
+    const likeQuote = document.getElementById("likeQuote");
+    if (likeQuote) likeQuote.addEventListener("click", app.likeQuote);
+
+    app.listenPassword();
+
     document.querySelectorAll(".endpoint").forEach(function (button) {
       button.addEventListener("click", app.tryEndpoint);
     });
@@ -74,6 +79,58 @@ const app = {
     setTimeout(function () {
       button.textContent = "Copier";
     }, 1500);
+  },
+
+  // Every "J'aime…" quote in turn, one per click.
+  likes: null,
+  likeCount: 0,
+
+  likeQuote: async function (event) {
+    const button = event.currentTarget;
+    try {
+      if (!app.likes) {
+        const response = await fetch(app.apiURL + "quote/all");
+        if (!response.ok) throw new Error(response.status);
+        const quotes = await response.json();
+        app.likes = quotes.filter((quote) => /^j['’]aime\b/i.test(quote.content));
+      }
+      if (!app.likes.length) return;
+      app.viewQuote(app.likes[app.likeCount % app.likes.length]);
+      app.likeCount += 1;
+      button.textContent = `J'aime (${app.likeCount})`;
+    } catch (error) {
+      console.log(error);
+    }
+  },
+
+  isPassword: function (text) {
+    return app.lettersOnly(text).endsWith("commentestvotreblanquette");
+  },
+
+  lettersOnly: function (text) {
+    return text.toLowerCase().replace(/[^a-z]/g, "");
+  },
+
+  // Typed anywhere on the site, or in the form of the 404 page.
+  listenPassword: function () {
+    let typed = "";
+    document.addEventListener("keydown", function (event) {
+      if (event.key.length !== 1 || event.ctrlKey || event.metaKey) return;
+      if (event.target.closest("input, textarea")) return;
+      typed = (typed + event.key).slice(-60);
+      if (app.isPassword(typed)) location.href = "/blanquette";
+    });
+
+    const form = document.getElementById("password");
+    if (!form) return;
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (app.isPassword(document.getElementById("passwordInput").value)) {
+        location.href = "/blanquette";
+      } else {
+        document.getElementById("passwordAnswer").textContent = "Non. Pensez au menu du jour.";
+      }
+    });
   },
 
   tryEndpoint: async function (event) {

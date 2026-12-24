@@ -1,0 +1,38 @@
+<%- include('./partials/header') %>
+
+<main class="jokari">
+  <div class="jokari__intro">
+    <% if (loser) { %>
+    <h1 class="page__title">23-0 ! C'est la piquette <%= loser %> !!!</h1>
+    <p>Quelqu'un tenait à vous le faire savoir. La revanche est ouverte.</p>
+    <% } else { %>
+    <h1 class="page__title">Jouez au jokari contre Hubert</h1>
+    <p>Renvoyez la balle avec la souris, le doigt ou les flèches. Premier arrivé à 23.</p>
+    <% } %>
+  </div>
+
+  <div class="jokari__stage" id="stage" data-loser="<%= loser %>">
+    <% for (let i = 1; i <= 5; i++) { %>
+    <img class="<%= i === 1 ? 'is-on' : '' %>" src="/images/Jokari/jack-<%= i %>.jpg" alt="<%= i === 1 ? 'Hubert sur la plage, raquette de jokari en main' : '' %>" width="1200" height="510" />
+    <% } %>
+    <canvas id="court" tabindex="0" aria-label="Terrain de jokari, flèches pour déplacer la raquette"></canvas>
+    <div class="jokari__score"><span>Hubert<b id="scoreHubert">0</b></span><span><span id="scoreName"><%= loser || defaultName %></span><b>0</b></span></div>
+    <p class="jokari__referee" id="referee" role="status"></p>
+    <form class="jokari__form" id="start" <%= loser ? 'hidden' : '' %>>
+      <label for="playerName">Votre prénom, ou celui d'un collègue</label>
+      <input id="playerName" type="text" maxlength="<%= maxLength %>" value="<%= loser || defaultName %>" autocomplete="off" />
+      <button class="btn" type="submit">Servir</button>
+    </form>
+    <p class="jokari__caption" id="caption" hidden></p>
+  </div>
+
+  <div class="jokari__bar">
+    <code id="shareUrl"></code>
+    <div class="jokari__bar-actions">
+      <button class="btn btn--orange" id="copyLink" type="button">Copier le lien</button>
+      <button class="btn btn--ghost" id="toggleGame" type="button"><%= loser ? 'Revanche' : 'Voir la piquette' %></button>
+    </div>
+  </div>
+</main>
+
+<%- include('./partials/footer', { script: 'piquette' }) %>

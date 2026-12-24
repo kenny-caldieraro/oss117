@@ -1,6 +1,10 @@
 const { Sequelize } = require('sequelize');
 const Quotes = require('../models/quotes');
 const seo = require('../seo');
+const jokari = require('../piquette');
+
+// Quotes removed from production because another one already contains them: old id -> kept id.
+const MERGED_QUOTES = { 53: 51 };
 
 // Films with their slug and number of quotes, oldest first.
 async function listFilms() {
@@ -60,6 +64,7 @@ const pageController = {
         if (!Number.isInteger(id) || id < 1) return next();
 
         const quote = await Quotes.findByPk(id, { raw: true });
+        if (!quote && MERGED_QUOTES[id]) return res.redirect(301, `/replique/${MERGED_QUOTES[id]}`);
         if (!quote) return next();
 
         const [previous, following] = await Promise.all([
@@ -126,6 +131,63 @@ const pageController = {
         });
     },
 
+    // /piquette is the game, /piquette/Bob is the defeat Bob receives by link.
+    piquette(req, res) {
+        const loser = jokari.cleanName(req.params.name);
+        if (req.params.name && !loser) return res.redirect('/piquette');
+
+        res.render('piquette', {
+            loser,
+            defaultName: jokari.DEFAULT_NAME,
+            maxLength: jokari.MAX_LENGTH,
+            meta: loser
+                ? seo.meta({
+                      title: `23-0 ! C'est la piquette ${loser} !!!`,
+                      description: `Tu sais pas jouer, ${loser} ! Prenez votre revanche au jokari contre OSS 117.`,
+                      path: jokari.piquettePath(loser),
+                      image: `${jokari.piquettePath(loser)}/image.jpg`,
+                      noindex: true,
+                  })
+                : seo.meta({
+                      title: "C'est la piquette, Jack ! Le jokari d'OSS 117",
+                      description: "Affrontez Hubert Bonnisseur de la Bath au jokari, puis envoyez la piquette à un collègue avec un lien à son prénom.",
+                      path: '/piquette',
+                      image: `${jokari.piquettePath(jokari.DEFAULT_NAME)}/image.jpg`,
+                  }),
+        });
+    },
+
+    async piquetteImage(req, res, next) {
+        const name = jokari.cleanName(req.params.name);
+        if (!name) return next();
+        const image = await jokari.shareImage(name);
+        res.set('Cache-Control', 'public, max-age=2592000').type('jpeg').send(image);
+    },
+
+    async habilitation(_, res) {
+        const films = await listFilms();
+        res.render('habilitation', {
+            films,
+            meta: seo.meta({
+                title: "Quiz OSS 117 : passez votre habilitation d'agent",
+                description: "Cinq répliques d'OSS 117, trois films possibles. Retrouvez d'où elles viennent et repartez avec votre carte d'agent.",
+                path: '/habilitation',
+            }),
+        });
+    },
+
+    // Secret page, opened by the password "Comment est votre blanquette ?" (see main.js).
+    blanquette(_, res) {
+        res.render('blanquette', {
+            meta: seo.meta({
+                title: 'La blanquette est bonne',
+                description: 'Vous n\'avez rien vu.',
+                path: '/blanquette',
+                noindex: true,
+            }),
+        });
+    },
+
     robots(_, res) {
         res.type('text/plain').send(`User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${seo.absoluteUrl('/sitemap.xml')}\n`);
     },
@@ -135,7 +197,7 @@ const pageController = {
             listFilms(),
             Quotes.findAll({ attributes: ['id'], order: [['id', 'ASC']], raw: true }),
         ]);
-        const paths = ['/', '/repliques']
+        const paths = ['/', '/repliques', '/piquette', '/habilitation']
             .concat(films.map((film) => `/film/${film.slug}`))
             .concat(quotes.map((quote) => `/replique/${quote.id}`));
         const urls = paths.map((path) => `  <url><loc>${seo.absoluteUrl(path)}</loc></url>`).join('\n');

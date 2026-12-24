@@ -8,6 +8,12 @@
     <p class="hero__lead">Le serveur a un petit coup de fatigue. Mais enfin il va se ressaisir, réessayez dans un instant.</p>
     <% } else { %>
     <p class="hero__lead">Cette page n'existe pas. Ou alors elle est très bien cachée, comme un nid d'espions.</p>
+    <form class="password" id="password">
+      <label for="passwordInput">Vous avez le mot de passe ?</label>
+      <input id="passwordInput" type="text" autocomplete="off" />
+      <button class="btn btn--ghost" type="submit">Entrer</button>
+      <p id="passwordAnswer" role="status"></p>
+    </form>
     <% } %>
     <a class="btn" href="/">Retour au Caire</a>
   </div>

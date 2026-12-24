@@ -15,6 +15,7 @@ https://oss117.click/api/v1/quote/random
 https://oss117.click/api/v1/quote/all
 https://oss117.click/api/v1/quote/:id
 https://oss117.click/api/v1/perso/["name"]
+https://oss117.click/api/v1/quote/coffee
 ```
 
 Response example :
@@ -26,3 +27,14 @@ Response example :
 	"film": "OSS 117 : Rio ne répond plus"
 }
 ```
+
+An unknown id returns a `404` with `{"error": "Not found"}`.
+
+# Pages
+
+- `/piquette` : jokari game against Hubert. You always lose 23-0.
+- `/piquette/Bob` : the defeat to send to Bob, with its own preview image (`/piquette/Bob/image.jpg`, made with sharp).
+- `/habilitation` : quiz, guess the film of five quotes.
+- There is a secret page. Ask about the blanquette.
+
+On Slack, `/oss117 @Bob` also sends the picture and the link of the game.

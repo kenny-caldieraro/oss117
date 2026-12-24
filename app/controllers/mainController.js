@@ -1,5 +1,7 @@
 const Quotes = require('../models/quotes');
 const { Sequelize } = require('sequelize');
+const piquette = require('../piquette');
+const seo = require('../seo');
 
 const mainController = {
     error404(_, res) {
@@ -39,11 +41,17 @@ const mainController = {
                 where: { id: 29 },
             });
             const perso = quote.content.split('Jack').join(custom);
+            const name = piquette.slackName(custom);
+            const link = seo.absoluteUrl(piquette.piquettePath(name));
             res.json({
                 response_type: 'in_channel',
                 text: perso,
                 attachments: [
                     {
+                        fallback: perso,
+                        title: 'Prendre sa revanche au jokari',
+                        title_link: link,
+                        image_url: seo.absoluteUrl(`${piquette.piquettePath(name || piquette.DEFAULT_NAME)}/image.jpg`),
                         text: `- ${quote.author}, ${quote.film}`,
                     },
                 ],
@@ -83,6 +91,7 @@ const mainController = {
             const quote = await Quotes.findOne({
                 where: { id: id },
             });
+            if (!quote) return res.status(404).json({ error: 'Not found' });
             res.json(quote);
         } catch (error) {
             console.log(error);

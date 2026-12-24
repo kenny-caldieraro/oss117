@@ -1,0 +1,32 @@
+<%- include('./partials/header') %>
+
+<main class="quiz" id="quiz" data-films="<%= JSON.stringify(films.map((film) => ({ name: film.name, shortName: film.shortName }))) %>">
+  <div class="quiz__inner">
+    <h1 class="page__title">Passez votre habilitation</h1>
+
+    <section class="quiz__grid" id="quizQuestion">
+      <div>
+        <p id="quizStep">Cinq répliques arrivent. De quel film vient chacune ?</p>
+        <p class="quiz__quote" id="quizQuote" aria-live="polite"></p>
+      </div>
+      <div class="quiz__answers" id="quizAnswers"></div>
+    </section>
+
+    <section class="quiz__grid" id="quizResult" hidden>
+      <div>
+        <h2 class="page__title" id="resultScore" tabindex="-1"></h2>
+        <p id="resultText"></p>
+        <label for="agentName">Le nom à inscrire sur la carte</label>
+        <input id="agentName" type="text" maxlength="24" autocomplete="off" />
+        <button class="btn" id="quizAgain" type="button">Repasser le test</button>
+      </div>
+      <div class="agent-card">
+        <img src="/images/bg-600.webp" alt="" width="130" height="130" />
+        <p>Agent <b id="cardName">117</b> <span id="cardRank"></span></p>
+      </div>
+    </section>
+    <noscript>Le test a besoin de JavaScript.</noscript>
+  </div>
+</main>
+
+<%- include('./partials/footer', { script: 'habilitation' }) %>
