@@ -12,11 +12,32 @@
       <div class="actions">
         <button class="btn btn--glitch" id="getQuote" type="button">Une autre réplique</button>
         <button class="btn btn--ghost" id="copyQuote" type="button">Copier</button>
+        <button class="btn btn--ghost" id="likeQuote" type="button">J'aime</button>
       </div>
     </div>
 
     <div class="hero__visual">
       <%- include('./partials/hero-image') %>
+    </div>
+  </section>
+
+  <section class="films">
+    <div class="films__inner">
+      <h2 class="section-title">À vous de jouer</h2>
+      <ul class="films__grid">
+        <li>
+          <a class="film-card" href="/piquette">
+            <span class="film-card__name">Le jokari contre Hubert</span>
+            <span>Premier arrivé à 23. C'est lui qui compte.</span>
+          </a>
+        </li>
+        <li>
+          <a class="film-card" href="/habilitation">
+            <span class="film-card__name">Votre habilitation d'agent</span>
+            <span>Cinq répliques, trois films, une carte à votre nom.</span>
+          </a>
+        </li>
+      </ul>
     </div>
   </section>
 
@@ -76,6 +97,13 @@
               <span class="endpoint__desc">« C'est la piquette, Jack ! » avec le prénom de votre choix</span>
             </button>
           </li>
+          <li>
+            <button class="endpoint" type="button" data-path="quote/coffee">
+              <span class="endpoint__verb">GET</span>
+              <code>/api/v1/quote/coffee</code>
+              <span class="endpoint__desc">Un café, s'il vous plaît</span>
+            </button>
+          </li>
         </ul>
 
         <div class="console">
@@ -96,7 +124,7 @@
         <p>
           Créez une slash command qui pointe en <code>POST</code> vers
           <code>/api/v1/quote/slack_random</code>. Tapez <code>/oss117</code> pour une réplique au hasard,
-          ou <code>/oss117 Bob</code> pour envoyer la piquette à Bob.
+          ou <code>/oss117 Bob</code> pour envoyer la piquette à Bob, avec la photo et le lien de sa revanche.
         </p>
       </div>
     </div>

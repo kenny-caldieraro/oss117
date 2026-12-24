@@ -9,6 +9,11 @@ router.get('/', pageController.home);
 router.get('/repliques', pageController.all);
 router.get('/replique/:id', pageController.quote);
 router.get('/film/:slug', pageController.film);
+router.get('/piquette', pageController.piquette);
+router.get('/piquette/:name', pageController.piquette);
+router.get('/piquette/:name/image.jpg', pageController.piquetteImage);
+router.get('/habilitation', pageController.habilitation);
+router.get('/blanquette', pageController.blanquette);
 router.get('/robots.txt', pageController.robots);
 router.get('/sitemap.xml', pageController.sitemap);
 

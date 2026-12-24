@@ -8,7 +8,8 @@
   <title><%= meta.title %></title>
   <meta name="description" content="<%= meta.description %>" />
   <link rel="canonical" href="<%= meta.canonical %>" />
-  <meta property="og:type" content="<%= meta.type %>" />
+  <% if (meta.noindex) { %><meta name="robots" content="noindex" />
+  <% } %><meta property="og:type" content="<%= meta.type %>" />
   <meta property="og:site_name" content="<%= meta.siteName %>" />
   <meta property="og:locale" content="fr_FR" />
   <meta property="og:title" content="<%= meta.title %>" />
@@ -61,6 +62,7 @@
     <a class="nav__brand" href="/">OSS<span>117</span></a>
     <ul class="nav__links">
       <li><a href="/repliques">Répliques</a></li>
+      <li><a href="/piquette">Jokari</a></li>
       <li><a href="/#api">L'API</a></li>
       <li><a href="https://github.com/kenny-caldieraro/oss117" target="_blank" rel="noopener">GitHub</a></li>
     </ul>

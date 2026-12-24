@@ -38,13 +38,14 @@ function absoluteUrl(path) {
 }
 
 // Builds the values used by the <head> partial.
-function meta({ title, description, path, image = DEFAULT_IMAGE, type = 'website', jsonLd = null }) {
+function meta({ title, description, path, image = DEFAULT_IMAGE, type = 'website', jsonLd = null, noindex = false }) {
     return {
         title,
         description: truncate(description, 160),
         canonical: absoluteUrl(path),
         image: absoluteUrl(image),
         type,
+        noindex,
         siteName: SITE_NAME,
         // Escape "<" so the JSON can't close the <script> tag.
         jsonLd: jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : null,
