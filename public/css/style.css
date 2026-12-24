@@ -29,6 +29,20 @@ body {
   font-family: var(--font-body);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  /* Keeps the footer at the bottom of short pages. */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+body > * {
+  flex-shrink: 0;
+  width: 100%;
+}
+
+main {
+  flex-grow: 1;
 }
 
 strong {
